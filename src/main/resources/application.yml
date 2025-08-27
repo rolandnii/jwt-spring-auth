@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: 'jwt-auth'
+  datasource:
+    url: jdbc:mysql://localhost:3306/test
+    username: root
+    password: roland@Mysql
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database: MYSQL
+
+#  security:
+#    oauth2:
+#      resourceserver:
+#        jwt:
+#          public-key-location: 'classpath:certs/jwt-key.pem'
+server:
+  port: 8080
+#rsa:
+#  publicKey: 'classpath:certs/jwt-key.pem'
+#  privateKey
+app:
+  jwt:
+    key: '93e5180c7b893d189ade4ac6ee6f714e109c7e08cba01388ec'
+    accessToken:
+      unit: MINUTES
+      duration: 3
+    refreshToken:
+      unit: DAYS
+      duration: 1
